@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 const ArticleDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [article, setArticle] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -44,7 +45,9 @@ const ArticleDetails = () => {
     <div>
       <h2>{article.title}</h2>
       <p>{article.body}</p>
-      <Link to="/">← Retour à la liste</Link>
+      <button className="btn-back" onClick={() => navigate('/')}>
+        ← Retour à la liste
+      </button>
     </div>
   );
 };

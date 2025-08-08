@@ -1,3 +1,4 @@
+// src/components/NvArticleForm.js
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -5,6 +6,7 @@ const NvArticleForm = () => {
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -18,31 +20,30 @@ const NvArticleForm = () => {
 
     setLoading(true);
     setError('');
+    setSuccess('');
 
     const newArticle = {
-      id: Date.now(), // ID temporaire
+      id: Date.now(),
       title,
       body,
       userId: 1,
     };
 
     try {
-      // Sauvegarde dans localStorage
       const stored = JSON.parse(localStorage.getItem("addedArticles")) || [];
-      stored.unshift(newArticle); // ajoute en haut
+      stored.unshift(newArticle);
       localStorage.setItem("addedArticles", JSON.stringify(stored));
 
-      // (Facultatif) Publication sur dummyjson.com
       await fetch('https://dummyjson.com/posts/add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newArticle),
       });
 
-      alert("✅ Article publié !");
-      navigate('/');
+      setSuccess("✅ Article publié avec succès !");
+      setTimeout(() => navigate('/'), 1500);
     } catch (err) {
-      console.error("Erreur publication :", err);
+      console.error(err);
       setError("Erreur lors de la publication.");
     } finally {
       setLoading(false);
@@ -54,6 +55,7 @@ const NvArticleForm = () => {
       <h3>Publier un nouvel article</h3>
       {loading && <p>Publication en cours...</p>}
       {error && <p className="error-message">{error}</p>}
+      {success && <p className="success-message">{success}</p>}
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="title">Titre :</label>
