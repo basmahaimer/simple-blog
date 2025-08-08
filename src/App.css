@@ -1,38 +1,202 @@
+/* === Base et fond === */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f5f2ec; /* beige clair */
+  font-family: 'Inter', sans-serif;
+  color: #2d2d2d;
+}
+
 .App {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* === Navbar sticky === */
+header {
   text-align: center;
+  margin-bottom: 40px;
+  position: sticky;
+  top: 0;
+  background-color: #f5f2ec; /* fond beige */
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+header h1 {
+  font-size: 2.5rem;
+  color: #3d5a40; /* vert armée */
+  margin-bottom: 10px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #3d5a40;
+  font-weight: 500;
+  transition: opacity 0.2s;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+nav a:hover {
+  opacity: 0.7;
+}
+
+/* === Message de bienvenue (HelloUser) === */
+.hello-user {
+  background-color: #fffaf2;
+  border-left: 6px solid #9caa96;
+  padding: 20px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.hello-user h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #566246;
+}
+
+.hello-user p {
+  margin-top: 5px;
+  color: #666;
+}
+
+/* === Liste des articles en grille === */
+.article-list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px; /* espace entre les cartes réduit */
+  padding: 10px;
+}
+
+.article-preview {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  transition: transform 0.2s ease;
+}
+
+.article-preview:hover {
+  transform: translateY(-3px);
+}
+
+.article-preview h3 {
+  margin-top: 0;
+  color: #3d5a40;
+  font-size: 1.4rem;
+}
+
+.article-preview p {
+  color: #555;
+  font-size: 1rem;
+  margin: 10px 0 15px;
+}
+
+/* === Bouton Voir plus === */
+.article-preview a {
+  display: inline-block;
+  background-color: #3d5a40; /* vert armée */
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.article-preview a:hover {
+  background-color: #2c4b2e;
+}
+
+/* === Formulaire === */
+form {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 15px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #3d5a40;
+}
+
+input[type="text"],
+textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #fafafa;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button[type="submit"] {
+  background-color: #3d5a40;
   color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+button[type="submit"]:hover {
+  background-color: #2c4b2e;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* === Message d'erreur === */
+.error-message {
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+/* === Lien retour === */
+a {
+  color: #3d5a40;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* === Responsive mobile === */
+@media (max-width: 768px) {
+  .App {
+    padding: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 8px;
+  }
+
+  form {
+    padding: 20px;
   }
 }
+
